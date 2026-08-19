@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Whitespace Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .csv-container::-webkit-scrollbar { height: 8px; width: 8px; }
+        .csv-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
+        .csv-container::-webkit-scrollbar-thumb { background: #c5c5c5; border-radius: 8px; }
+        .csv-container::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen p-8 font-sans">
+
+    <!-- Main Workspace -->
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Whitespace Engine</h1>
+                <p class="text-gray-500 mt-1 font-medium">Category Whitespace Platform — API & Database Integrated</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div id="user-profile-badge" class="hidden px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full text-sm font-bold border border-indigo-200 shadow-sm flex items-center">
+                    <i class="fa-solid fa-user mr-2"></i>
+                    <span id="user-role-text">Analyst</span>
+                </div>
+                <button id="btn-logout" class="hidden px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-full text-sm font-bold border border-red-200 shadow-sm transition-all active:scale-95">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Section Navigation Bar -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 flex items-center overflow-x-auto space-x-2 text-xs font-bold scrollbar-none">
+            <span class="text-gray-400 uppercase tracking-wider text-[10px] px-2 font-black">Jump to Section:</span>
+            <a href="#create-cat-form" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg border border-indigo-100 transition-all flex items-center whitespace-nowrap">
+                <span class="w-4 h-4 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">1</span> Create Category
+            </a>
+            <a href="#upload-form" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg border border-indigo-100 transition-all flex items-center whitespace-nowrap">
+                <span class="w-4 h-4 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">2</span> TAM Engine
+            </a>
+            <a href="#signals-section" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-100 transition-all flex items-center whitespace-nowrap">
+                <span class="w-4 h-4 rounded-full bg-blue-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">3</span> Trends & Reddit Signals
+            </a>
+            <a href="#stackline-section" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg border border-emerald-200 transition-all flex items-center whitespace-nowrap shadow-xs">
+                <span class="w-4 h-4 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">3B</span> Stackline Keywords
+            </a>
+            <a href="#gobblecube-section" class="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg border border-purple-200 transition-all flex items-center whitespace-nowrap shadow-xs">
+                <span class="w-4 h-4 rounded-full bg-purple-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">5</span> GobbleCube Q-Commerce
+            </a>
+            <a href="#whitespace-section" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg border border-amber-200 transition-all flex items-center whitespace-nowrap shadow-xs">
+                <span class="w-4 h-4 rounded-full bg-amber-600 text-white inline-flex items-center justify-center text-[10px] mr-1.5">6</span> SKU Whitespace Gap Matrix
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Create Category -->
+            <div class="lg:col-span-1 space-y-6">
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-lg font-semibold border-b border-gray-100 pb-3 mb-4 flex items-center text-indigo-900">
+                        <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">1</span>
+                        Create Category
+                    </h2>
+                    <form id="create-cat-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input id="cat-name" type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-50" placeholder="e.g. Skin Care">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Track</label>
+                            <select id="cat-track" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-50">
+                                <option value="track_a">Track A (Existing Category)</option>
+                                <option value="track_b">Track B (New Entry Category)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-lg font-medium transition-all shadow-md active:scale-95">Create Category</button>
+                    </form>
+                </section>
+                
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
+                        <h2 class="text-lg font-semibold">Categories in Database</h2>
+                        <button id="btn-reset-db" class="text-xs text-red-600 hover:text-red-800 font-bold bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg transition-all active:scale-95 flex items-center">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Reset All Data
+                        </button>
+                    </div>
+                    <div id="cat-list" class="space-y-3 text-sm text-gray-600 max-h-64 overflow-y-auto pr-2 csv-container">
+                        <div class='text-gray-400 italic text-center py-4'>Loading categories...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: TAM Engine & Data Viewer -->
+            <div class="lg:col-span-2 space-y-6">
+                <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-lg font-semibold border-b border-gray-100 pb-3 mb-4 flex items-center text-indigo-900">
+                        <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">2</span>
+                        Data Ingestion & TAM Engine
+                    </h2>
+                    
+                    <form id="upload-form" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Select Category</label>
+                                <select id="upload-cat-id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                                    <option value="1" selected>Bodywash</option>
+                                </select>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Blinkit TAM (Rs. Cr)</label>
+                                <input id="upload-blinkit" type="number" value="0" step="0.1" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                            </div>
+                        </div>
+
+                        <!-- TAM Override Options -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-1">E-Comm TAM Option</label>
+                                <select id="upload-tam-override-toggle" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                                    <option value="calculated">Use Calculated E-Comm TAM</option>
+                                    <option value="override">Override TAM Manually</option>
+                                </select>
+                            </div>
+                            <div id="wrapper-tam-override-val" class="hidden bg-gray-50 p-4 rounded-xl border border-gray-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Manual E-Comm TAM (Rs. Cr)</label>
+                                <input id="upload-tam-override-val" type="number" value="0" step="0.1" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Helium-10 Export (CSV or XLSX file — Optional)</label>
+                            <input id="upload-file" type="file" accept=".csv, .xlsx" class="w-full text-sm text-gray-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gray-900 file:text-white hover:file:bg-black file:cursor-pointer transition-all file:shadow-md cursor-pointer">
+                        </div>
+
+                        <button id="upload-btn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-xl font-bold transition-all shadow-lg active:scale-[0.98] text-lg">
+                            Process File & Compute TAM 🚀
+                        </button>
+                    </form>
+
+                    <!-- TAM Results & Growth Sourcing -->
+                    <div id="tam-results" class="hidden mt-6 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl p-6 border border-indigo-100 shadow-inner space-y-6">
+                        <h3 class="font-bold text-indigo-900 mb-2 text-lg border-b border-indigo-100 pb-2">TAM Computation Results</h3>
+                        
+                        <!-- Cleaning Statistics Audit Card -->
+                        <div class="grid grid-cols-4 gap-2 mb-4 text-center text-xs font-semibold">
+                            <div class="bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
+                                <div class="text-gray-500 mb-0.5">Raw Rows</div>
+                                <div id="statRawRows" class="font-black text-gray-800 text-base">0</div>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
+                                <div class="text-gray-500 mb-0.5">Filtered (&lt;10k)</div>
+                                <div id="statFilteredRows" class="font-black text-amber-600 text-base">0</div>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
+                                <div class="text-gray-500 mb-0.5">Duplicates</div>
+                                <div id="statDuplicateRows" class="font-black text-red-600 text-base">0</div>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
+                                <div class="text-gray-500 mb-0.5">Cleaned SKUs</div>
+                                <div id="statCleanedRows" class="font-black text-emerald-600 text-base">0</div>
+                            </div>
+                        </div>
+
+                        <!-- Core TAM Values -->
+                        <div class="space-y-3 text-sm bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-indigo-700 font-medium">Amazon TAM (Monthly Revenue Sum × 12):</span>
+                                <span id="res-amz" class="font-bold text-gray-800 text-base">₹0 Cr</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-indigo-700 font-medium">Flipkart TAM (<span id="lbl-flp-mult">50</span>% of Amazon):</span>
+                                <span id="res-flp" class="font-bold text-gray-800 text-base">₹0 Cr</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-indigo-700 font-medium">Q-Comm TAM (Blinkit × <span id="lbl-qc-mult">2.0</span>):</span>
+                                <span id="res-qc" class="font-bold text-gray-800 text-base">₹0 Cr</span>
+                            </div>
+                            <div class="pt-3 mt-3 border-t border-gray-100 flex justify-between items-center">
+                                <span class="font-bold text-gray-900">Total Calculated E-Comm TAM:</span>
+                                <span id="res-tot" class="font-bold text-emerald-600">₹0 Cr</span>
+                            </div>
+                            <div id="display-override-indicator" class="hidden pt-2 mt-2 border-t border-dashed border-gray-200 flex justify-between items-center text-xs text-amber-700 bg-amber-50 p-2 rounded-lg">
+                                <span class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> TAM Overridden:</span>
+                                <span id="res-override-val" class="font-black">₹0 Cr</span>
+                            </div>
+                        </div>
+
+                        <!-- Sourced Growth Assumptions (Search-first CAGR workflow) -->
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                            <h4 class="font-bold text-indigo-900 border-b border-gray-100 pb-2 flex items-center justify-between">
+                                <span><i class="fa-solid fa-magnifying-glass-chart mr-1.5 text-indigo-600"></i> CAGR & Growth Sourcing</span>
+                                <span id="active-cagr-badge" class="hidden text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full font-bold">Confirmed: 0%</span>
+                            </h4>
+                            
+                            <!-- GCPL Current E-Commerce Business Input -->
+                            <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200 text-xs">
+                                <label class="block font-bold text-indigo-900 mb-1 flex items-center">
+                                    <i class="fa-solid fa-building-flag mr-1.5 text-indigo-600"></i> GCPL Current E-Commerce Business (Rs. Cr)
+                                </label>
+                                <div class="flex items-center space-x-2">
+                                    <input id="upload-gcpl-ecomm" type="number" value="0" step="0.1" min="0" placeholder="e.g. 15.0" class="w-full border border-indigo-300 rounded-lg px-3 py-1.5 outline-none bg-white font-bold text-indigo-900 text-xs">
+                                    <span class="font-bold text-indigo-700 text-xs whitespace-nowrap">Cr</span>
+                                </div>
+                                <p class="text-[10px] text-gray-500 mt-1">Enter GCPL's current annual E-Commerce revenue in this category to track GCPL market share and growth trajectory.</p>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button id="btn-search-growth" type="button" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-sm">
+                                    <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Source CAGR & Growth Trends from Reports
+                                </button>
+                            </div>
+
+                            <!-- Search snippets results -->
+                            <div id="growth-search-results" class="hidden space-y-3 bg-gray-50 p-3 rounded-lg border border-gray-200 text-xs">
+                                <div class="bg-blue-50 border-l-4 border-blue-500 p-2.5 rounded-r-lg mb-2 text-[11px] text-blue-900 leading-relaxed">
+                                    <i class="fa-solid fa-circle-check text-blue-600 mr-1"></i> <strong>Verifiable Sourcing Guarantee:</strong> All report links connect directly to live public Statista Market Insights publications. Analysts holding internal Godrej or proprietary Nielsen/Kantar research documents can also enter verified custom figures manually below.
+                                </div>
+                                <div class="text-gray-500 font-bold mb-1">Select a verified report to confirm CAGR:</div>
+                                <div id="sourcing-cards-list" class="space-y-2">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Manual Sourcing Fallback -->
+                            <div class="border-t border-gray-100 pt-3">
+                                <details class="group">
+                                    <summary class="list-none flex items-center justify-between text-xs font-bold text-gray-500 hover:text-indigo-600 cursor-pointer">
+                                        <span><i class="fa-solid fa-pen-to-square mr-1"></i> Or enter manually (Fallback)</span>
+                                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-185"></i>
+                                    </summary>
+                                    <form id="manual-growth-form" class="mt-3 space-y-3">
+                                        <div class="grid grid-cols-2 gap-2 text-xs">
+                                            <div>
+                                                <label class="block font-semibold text-gray-700 mb-0.5">CAGR (%)</label>
+                                                <input id="manual-cagr" type="number" required step="0.1" min="0" max="100" class="w-full border border-gray-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500 bg-white" placeholder="e.g. 12.5">
+                                            </div>
+                                            <div>
+                                                <label class="block font-semibold text-gray-700 mb-0.5">Source Name</label>
+                                                <input id="manual-source-name" type="text" required class="w-full border border-gray-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500 bg-white" placeholder="e.g. Internal Assumption">
+                                            </div>
+                                        </div>
+                                        <div class="text-xs">
+                                            <label class="block font-semibold text-gray-700 mb-0.5">Reference URL (Optional)</label>
+                                            <input id="manual-source-url" type="url" class="w-full border border-gray-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500 bg-white" placeholder="https://...">
+                                        </div>
+                                        <div class="text-xs">
+                                            <label class="block font-semibold text-gray-700 mb-0.5">Reference Snippet / Notes</label>
+                                            <textarea id="manual-source-snippet" rows="2" class="w-full border border-gray-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500 bg-white" placeholder="Details or reasoning..."></textarea>
+                                        </div>
+                                        <button type="submit" class="w-full bg-gray-900 hover:bg-black text-white py-1.5 rounded text-xs font-bold transition-all shadow active:scale-95">
+                                            Save Manual Sourcing
+                                        </button>
+                                    </form>
+                                </details>
+                            </div>
+                        </div>
+
+                        <!-- Revised TAM Projections (Years 0 to 3) -->
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                            <h4 class="font-bold text-indigo-900 border-b border-gray-100 pb-2">
+                                <i class="fa-solid fa-chart-line mr-1.5 text-indigo-600"></i> Revised TAM Projections (Rs. Cr)
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-xs text-left">
+                                    <thead>
+                                        <tr class="bg-gray-100 border-b border-gray-200 text-gray-700 font-bold">
+                                            <th class="px-3 py-2">Horizon</th>
+                                            <th class="px-3 py-2">E-Comm TAM</th>
+                                            <th class="px-3 py-2">CAGR Reference</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="projections-table-body" class="divide-y divide-gray-100 text-gray-600">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Analyst Continuation Prompt -->
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                            <h4 class="font-bold text-indigo-900 border-b border-gray-100 pb-2">
+                                <i class="fa-solid fa-circle-question mr-1.5 text-indigo-600"></i> Analyst Continuation Gating
+                            </h4>
+                            <form id="continuation-form" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Should GCPL proceed with evaluating this category?</label>
+                                    <select id="continuation-select" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-50">
+                                        <option value="" disabled selected>Select continuation choice...</option>
+                                        <option value="continue">Yes, continue to Phase 4 (Reddit & Trends)</option>
+                                        <option value="stop">No, stop evaluation here</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 rounded-lg text-xs font-bold transition-all shadow-md active:scale-95">
+                                    Save Continuation Choice
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Signals & Sentiment Dashboard (Google Trends & Reddit) -->
+                <section id="signals-viewer-section" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center border-b border-gray-100 pb-4 mb-4 gap-2">
+                        <h2 class="text-lg font-semibold flex items-center text-indigo-900">
+                            <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">3</span>
+                            Signals & Sentiment Analysis (Google Trends & Reddit)
+                        </h2>
+                        <div class="flex items-center space-x-2">
+                            <a id="btn-download-trends-excel" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center">
+                                <i class="fa-solid fa-file-excel mr-1"></i> Need an Excel sheet to verify calculations? Click here to download!
+                            </a>
+                            <button id="btn-fetch-signals" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center">
+                                <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Trends
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Keyword Addition & Dropdown Filter Control -->
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100 text-xs space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="font-bold text-indigo-900 flex items-center">
+                                <i class="fa-solid fa-magnifying-glass-plus mr-1.5 text-indigo-600"></i> Google Trends Keywords & View Filter:
+                            </span>
+                            <div class="flex items-center space-x-2">
+                                <label class="font-bold text-gray-700">Display Keyword:</label>
+                                <select id="trends-kw-select" class="border border-indigo-300 rounded px-2.5 py-1 outline-none bg-white font-bold text-indigo-900 focus:ring-1 focus:ring-indigo-500 text-xs">
+                                    <option value="combined">★ All Terms (Combined Index)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input id="input-add-trend-kw" type="text" placeholder="Add new keyword for Google Trends (e.g. salicylic acid body wash, shower gel...)" class="flex-grow border border-gray-300 rounded px-2.5 py-1.5 outline-none bg-white focus:ring-1 focus:ring-indigo-500 text-xs">
+                            <button id="btn-add-trend-kw" type="button" class="bg-indigo-700 hover:bg-indigo-800 text-white px-3 py-1.5 rounded font-bold transition-all shadow-sm shrink-0">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Keyword to Trends
+                            </button>
+                        </div>
+
+                        <!-- Active Keywords List / Badges -->
+                        <div class="flex items-center space-x-2 pt-1 border-t border-indigo-100 text-[11px]">
+                            <span class="font-semibold text-gray-600">Active Trend Keywords:</span>
+                            <div id="trends-active-kw-badges" class="flex flex-wrap gap-1.5">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trends Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Trends Stats Panel -->
+                        <div class="md:col-span-1 bg-gradient-to-br from-indigo-50 to-blue-50 p-4 rounded-xl border border-indigo-100 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold text-indigo-900 border-b border-indigo-100 pb-1">
+                                <i class="fa-solid fa-chart-line mr-1 text-indigo-600"></i> Google Trends Stats
+                            </h3>
+                            <div class="space-y-3 text-xs">
+                                <div class="bg-white p-2.5 rounded-lg border border-gray-200 shadow-sm">
+                                    <span class="text-gray-500 block">Average 12-Month Index</span>
+                                    <span id="trends-avg-index" class="text-lg font-black text-gray-800">0</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-gray-200 shadow-sm">
+                                    <span class="text-gray-500 block">Week-on-Week Growth</span>
+                                    <span id="trends-wow-growth" class="text-lg font-black text-emerald-600">0.0%</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-gray-200 shadow-sm">
+                                    <span class="text-gray-500 block">Month-on-Month Growth</span>
+                                    <span id="trends-mom-growth" class="text-lg font-black text-emerald-600">0.0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trends Chart Canvas -->
+                        <div class="md:col-span-2 bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-[250px] relative">
+                            <h3 class="text-sm font-bold text-gray-800 border-b border-gray-100 pb-1.5 mb-2">12-Month Interest over Time</h3>
+                            <div class="flex-grow w-full relative">
+                                <canvas id="trendsChart" class="w-full h-full"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reddit Interactive Filter Bar -->
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-700"><i class="fa-brands fa-reddit mr-1 text-orange-500"></i> Reddit Keyword Focus:</span>
+                            <select id="reddit-query-select" class="border border-gray-300 rounded px-2.5 py-1.5 outline-none bg-white font-semibold text-gray-700 focus:ring-1 focus:ring-indigo-500">
+                                <option value="">Show All Category Keywords</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-grow max-w-md">
+                            <input id="reddit-query-custom" type="text" placeholder="Or enter custom term to search Reddit..." class="flex-grow border border-gray-300 rounded px-2.5 py-1.5 outline-none bg-white focus:ring-1 focus:ring-indigo-500">
+                            <button id="btn-search-reddit" type="button" class="bg-gray-900 hover:bg-black text-white px-3 py-1.5 rounded font-bold transition-all shadow-sm">
+                                Search Reddit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reddit Themes and Analysis Panel -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Reddit Sentiment Breakdown -->
+                        <div class="md:col-span-1 bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3 text-xs flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-gray-800 border-b border-gray-100 pb-1.5 mb-2">
+                                    <i class="fa-brands fa-reddit-alien mr-1 text-orange-500"></i> Reddit Sentiment Breakdown
+                                </h3>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold text-green-700">Positive Posts</span>
+                                        <span id="reddit-pos-count" class="font-bold bg-green-50 px-2 py-0.5 border border-green-200 rounded">0</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold text-gray-600">Neutral Posts</span>
+                                        <span id="reddit-neu-count" class="font-bold bg-gray-50 px-2 py-0.5 border border-gray-200 rounded">0</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold text-red-700">Negative Posts</span>
+                                        <span id="reddit-neg-count" class="font-bold bg-red-50 px-2 py-0.5 border border-red-200 rounded">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Themes Analysis -->
+                            <div class="pt-3 border-t border-gray-100 mt-2">
+                                <h4 class="font-bold text-gray-700 mb-1.5">Active Topics & Themes</h4>
+                                <div id="reddit-themes-container" class="space-y-1.5 max-h-[120px] overflow-y-auto pr-1 csv-container">
+                                    <div class="text-gray-400 italic text-center py-2">No themes detected yet.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reddit Representative Quotes Feed -->
+                        <div class="md:col-span-2 bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col h-[280px]">
+                            <h3 class="text-sm font-bold text-gray-800 border-b border-gray-100 pb-1.5 mb-2">
+                                <i class="fa-solid fa-quote-left mr-1 text-indigo-500"></i> Reddit Evidence Panel
+                            </h3>
+                            <div id="reddit-posts-feed" class="flex-grow overflow-y-auto space-y-3 pr-2 csv-container text-xs">
+                                <div class="text-gray-400 italic text-center py-4">Click Refresh above to fetch Reddit sentiment.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stackline Keyword Traffic & MoM Growth Section (Card 3B) -->
+                <section id="stackline-section" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-6">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                        <h2 class="text-lg font-semibold flex items-center text-indigo-900">
+                            <span class="bg-emerald-100 text-emerald-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2 font-bold">3B</span>
+                            Stackline Keyword Traffic & MoM Growth Analysis
+                        </h2>
+                        <span id="stackline-status-badge" class="text-xs font-bold bg-gray-100 text-gray-500 px-3 py-1.5 rounded-full border border-gray-200">No Export Analyzed</span>
+                    </div>
+
+                    <!-- Upload Form & Settings -->
+                    <form id="stackline-upload-form" class="bg-gray-50 p-4 rounded-xl border border-gray-200 grid grid-cols-1 md:grid-cols-4 gap-4 text-xs items-end">
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-700 font-bold mb-1 flex items-center">
+                                <i class="fa-solid fa-file-excel text-emerald-600 mr-1.5"></i> Upload Stackline Keyword Export File (.csv or .xlsx)
+                            </label>
+                            <input type="file" id="stackline-file-input" accept=".csv, .xlsx" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white text-gray-700 text-xs outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                            <span id="stackline-file-name-display" class="text-[11px] text-gray-500 mt-1 block font-medium"></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-1">Minimum Total Traffic Threshold</label>
+                            <input type="number" id="stackline-threshold-input" value="3000" min="0" step="100" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white font-bold text-gray-800 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <button id="btn-stackline-analyze" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all shadow-sm active:scale-95 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line mr-1.5"></i> Analyze
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Error Alert Display -->
+                    <div id="stackline-error-alert" class="hidden bg-red-50 border-l-4 border-red-500 p-3 rounded-r-lg text-xs text-red-800 font-semibold flex items-center justify-between">
+                        <span id="stackline-error-text">Error message here</span>
+                        <button type="button" class="text-red-500 font-bold ml-2 text-sm" onclick="document.getElementById('stackline-error-alert').classList.add('hidden')">&times;</button>
+                    </div>
+
+                    <!-- Processing Spinner -->
+                    <div id="stackline-loading" class="hidden text-center py-8 bg-gray-50 rounded-xl border border-gray-200">
+                        <i class="fa-solid fa-spinner animate-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-xs font-bold text-gray-700">Analyzing Stackline Export File & Computing MoM Trends...</p>
+                        <p class="text-[11px] text-gray-400 mt-1">Sorting months, filtering traffic, computing MoM growth & generating 3-tab Excel workbook</p>
+                    </div>
+
+                    <!-- Analysis Output Results Container -->
+                    <div id="stackline-results" class="hidden space-y-6">
+                        <!-- Summary Audit Pill Bar & Download Excel Button -->
+                        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl border border-emerald-200 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xs">
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-emerald-900 text-sm flex items-center">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> Analysis Complete
+                                </h3>
+                                <div class="text-xs text-emerald-800 space-x-3">
+                                    <span>Filtered Rows: <strong id="st-stat-filtered">0</strong> of <strong id="st-stat-original">0</strong> total</span>
+                                    <span>•</span>
+                                    <span>Date Range: <strong id="st-stat-daterange">N/A</strong></span>
+                                    <span>•</span>
+                                    <span>Threshold: <strong id="st-stat-threshold">>= 3,000</strong></span>
+                                </div>
+                            </div>
+
+                            <a id="btn-stackline-download" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 text-xs flex items-center shrink-0">
+                                <i class="fa-solid fa-file-excel text-base mr-2"></i> Download Excel Analysis Workbook (.xlsx)
+                            </a>
+                        </div>
+
+                        <!-- On-Screen Visualizations Grid (Step 7C & 7D) -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Step 7C: Line Chart (MoM Growth Trend) -->
+                            <div class="lg:col-span-2 bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                                    <h3 class="text-xs font-bold text-gray-800 flex items-center">
+                                        <i class="fa-solid fa-chart-line text-emerald-600 mr-1.5"></i> Month-on-Month Category Search Growth Trend
+                                    </h3>
+                                    <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold border border-emerald-100">Excl. '[other traffic]'</span>
+                                </div>
+                                <div class="w-full h-[260px] relative">
+                                    <canvas id="stacklineChart"></canvas>
+                                </div>
+                                <div id="stackline-partial-note" class="hidden text-[11px] text-amber-800 bg-amber-50 p-2 rounded border border-amber-200 italic">
+                                </div>
+                            </div>
+
+                            <!-- Step 7D: Top 10 Keywords On-Screen Visual -->
+                            <div class="lg:col-span-1 bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3 flex flex-col justify-between">
+                                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                                    <h3 class="text-xs font-bold text-gray-800 flex items-center">
+                                        <i class="fa-solid fa-ranking-star text-amber-500 mr-1.5"></i> Top 10 Keywords by Total Traffic
+                                    </h3>
+                                </div>
+                                <div id="stackline-top10-container" class="space-y-2 max-h-[260px] overflow-y-auto pr-1 text-xs csv-container">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top 10 Keywords MoM Growth Matrix Table -->
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                                <h3 class="text-xs font-bold text-gray-800 flex items-center">
+                                    <i class="fa-solid fa-table text-emerald-600 mr-1.5"></i> Top 10 Keywords Month-on-Month Traffic Matrix
+                                </h3>
+                                <span class="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold border border-indigo-100">Excl. '[other traffic]'</span>
+                            </div>
+                            <div class="overflow-x-auto max-h-[300px] overflow-y-auto csv-container">
+                                <div id="stackline-matrix-container" class="min-w-full text-xs">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Data Flags & Things Worth Knowing Section -->
+                        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 shadow-xs space-y-3">
+                            <h3 class="text-xs font-bold text-amber-900 flex items-center border-b border-amber-200 pb-2">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2 text-sm"></i> Data Flags & Things Worth Knowing
+                            </h3>
+                            <div id="stackline-flags-container" class="space-y-2 text-xs text-amber-950">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cleaned Data View -->
+                <section id="csv-viewer-section" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
+                        <h2 class="text-lg font-semibold flex items-center text-indigo-900">
+                            <span class="bg-indigo-100 text-indigo-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">4</span>
+                            Cleaned Data View (Backend Sanitized)
+                        </h2>
+                        <span class="text-xs font-bold bg-green-100 text-green-700 px-3 py-1.5 rounded-full border border-green-200 flex items-center">
+                            Deduplicated ASINs + Revenues
+                        </span>
+                    </div>
+                    
+                    <div id="csv-viewer" class="csv-container overflow-auto border border-gray-200 rounded-xl max-h-[500px] shadow-inner bg-gray-50 relative">
+                        <!-- Cleaned SKU Table populated via JS -->
+                    </div>
+                </section>
+
+                <!-- GobbleCube Q-Commerce Data Section -->
+                <section id="gobblecube-section" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
+                        <h2 class="text-lg font-semibold flex items-center text-indigo-900">
+                            <span class="bg-purple-100 text-purple-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">5</span>
+                            GobbleCube — Quick-Commerce Data Ingestion
+                        </h2>
+                        <span id="gc-upload-status" class="text-xs font-bold bg-gray-100 text-gray-500 px-3 py-1.5 rounded-full border border-gray-200">No Data Uploaded</span>
+                    </div>
+                    
+                    <form id="gc-upload-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end text-xs mb-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-500 font-semibold mb-1">Upload GobbleCube Export (CSV / XLSX)</label>
+                            <input type="file" id="gc-upload-file" accept=".csv,.xlsx,.xls" class="w-full border border-gray-300 rounded px-3 py-2 outline-none bg-gray-50">
+                        </div>
+                        <div>
+                            <button id="gc-upload-btn" type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Process Q-Commerce Data
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <details class="text-xs mb-3">
+                        <summary class="cursor-pointer text-indigo-600 font-semibold hover:underline"><i class="fa-solid fa-gear mr-1"></i> Column Mapping Configuration</summary>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div><label class="block text-gray-500 mb-0.5">Title Column</label><input id="gc-col-title" type="text" value="Product Name" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Brand Column</label><input id="gc-col-brand" type="text" value="Brand" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Platform Column</label><input id="gc-col-platform" type="text" value="Platform" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Price Column</label><input id="gc-col-price" type="text" value="MRP" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Offtake Column</label><input id="gc-col-offtake" type="text" value="Offtake" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Grammage Column</label><input id="gc-col-grammage" type="text" value="Grammage" class="w-full border rounded px-2 py-1 text-xs"></div>
+                            <div><label class="block text-gray-500 mb-0.5">Pack Size Column</label><input id="gc-col-pack" type="text" value="Pack Size" class="w-full border rounded px-2 py-1 text-xs"></div>
+                        </div>
+                    </details>
+                    
+                    <div id="gc-stats-row" class="hidden grid grid-cols-4 gap-4 mb-4">
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Raw Rows</span>
+                            <span id="gc-stat-raw" class="text-lg font-black text-purple-700">0</span>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Cleaned SKUs</span>
+                            <span id="gc-stat-cleaned" class="text-lg font-black text-purple-700">0</span>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Total Offtake</span>
+                            <span id="gc-stat-offtake" class="text-lg font-black text-purple-700">0</span>
+                        </div>
+                        <div id="gc-unparsed-box" class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-center flex flex-col justify-center items-center cursor-pointer hover:bg-amber-100 transition-colors">
+                            <span class="text-amber-700 text-[10px] font-bold block">⚠️ Unparsed Grammage</span>
+                            <span id="gc-stat-unparsed" class="text-lg font-black text-amber-800">0</span>
+                            <span class="text-[9px] text-amber-600 underline font-semibold mt-0.5">Click to Review</span>
+                        </div>
+                    </div>
+                    
+                    <div id="gc-table-viewer" class="csv-container overflow-auto border border-gray-200 rounded-xl max-h-[350px] shadow-inner bg-gray-50 relative hidden">
+                    </div>
+                </section>
+
+                <!-- Whitespace Gap Matrix Section -->
+                <section id="whitespace-section" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-4">
+                        <h2 class="text-lg font-semibold flex items-center text-indigo-900">
+                            <span class="bg-amber-100 text-amber-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm mr-2">6</span>
+                            SKU Whitespace Gap Matrix
+                        </h2>
+                        <span id="ws-status-badge" class="text-xs font-bold bg-gray-100 text-gray-500 px-3 py-1.5 rounded-full border border-gray-200">Not Computed</span>
+                    </div>
+
+                    <!-- Guidance Callout -->
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg mb-4 text-xs text-amber-900 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold flex items-center"><i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i> Grammage Normalization Active</p>
+                            <p class="text-[11px] text-amber-800 mt-0.5">Liquid units (ml, ltr) are converted to ml, solid units (g, kg) to g, and multipacks ("3 x 250 ml") are calculated as total grammage (750 ml). Unparsed SKUs are excluded from bucketing and flagged for analyst review.</p>
+                        </div>
+                        <div id="unparsed-action-group" class="hidden flex items-center gap-2 ml-4 shrink-0">
+                            <button id="btn-card6-autofix" type="button" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-all shadow-sm whitespace-nowrap flex items-center">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> ⚡ Auto-Fix All (<span id="unparsed-badge-count-autofix">0</span>)
+                            </button>
+                            <button id="btn-open-unparsed-modal" type="button" class="bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold px-3 py-1.5 rounded-lg text-xs transition-colors whitespace-nowrap">
+                                Review Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 text-xs">
+                        <div>
+                            <label class="block text-gray-500 font-semibold mb-1">Bucketing Strategy</label>
+                            <select id="ws-strategy" class="w-full border border-gray-300 rounded px-2.5 py-2 outline-none bg-white">
+                                <option value="quantile">Quantile (Equal Frequency)</option>
+                                <option value="equal_width">Equal Width</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 font-semibold mb-1">Min Market Sales (₹ Lakhs)</label>
+                            <input id="ws-min-sales" type="number" value="50" step="10" class="w-full border border-gray-300 rounded px-2.5 py-2 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 font-semibold mb-1">GCPL Max Presence %</label>
+                            <input id="ws-gcpl-max" type="number" value="5" step="1" min="0" max="100" class="w-full border border-gray-300 rounded px-2.5 py-2 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 font-semibold mb-1">GCPL Brand Keywords</label>
+                            <input id="ws-gcpl-brands" type="text" value="GCPL,Godrej,Cinthol,Protekt,Magic" class="w-full border border-gray-300 rounded px-2.5 py-2 outline-none">
+                        </div>
+                        <div class="flex items-end">
+                            <button id="btn-compute-whitespace" type="button" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-lg transition-all shadow-sm">
+                                <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> Run Whitespace Analysis
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <details class="text-xs mb-3">
+                        <summary class="cursor-pointer text-blue-600 font-semibold hover:underline"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> How Whitespace Opportunities are Classified (Exact Criteria)</summary>
+                        <div class="mt-2 p-3 bg-blue-50/50 rounded-lg border border-blue-200 text-blue-950 text-[11px] leading-relaxed">
+                            <p class="font-bold mb-1">A cluster is flagged as a WHITESPACE opportunity if and only if BOTH conditions are met:</p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li><strong>Minimum Market Sales Cutoff:</strong> Total Market Sales &ge; Min Market Sales Cutoff (default <strong>&ge; ₹50 Lakhs</strong>). Clusters with total sales &lt; ₹50 Lakhs are marked <code class="bg-gray-200 text-gray-700 px-1 rounded">BELOW THRESHOLD</code> because the category segment is too small to prioritize commercially.</li>
+                                <li><strong>Low GCPL Share Cutoff:</strong> GCPL Market Share &le; Max Presence Cutoff (default <strong>&le; 5.0%</strong>). Clusters where GCPL share &gt; 5% are marked <code class="bg-blue-200 text-blue-800 px-1 rounded">COVERED (GCPL)</code>.</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                    <details class="text-xs mb-4">
+                        <summary class="cursor-pointer text-indigo-600 font-semibold hover:underline"><i class="fa-solid fa-tags mr-1"></i> Manage Attribute Taxonomy</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="grid grid-cols-4 gap-2 mb-2">
+                                <select id="tax-type" class="border rounded px-2 py-1"><option value="format">Format</option><option value="ingredient">Ingredient</option><option value="fragrance">Fragrance</option><option value="pack_type">Pack Type</option></select>
+                                <input id="tax-keyword" type="text" placeholder="Keyword (e.g. serum)" class="border rounded px-2 py-1">
+                                <input id="tax-canonical" type="text" placeholder="Canonical (e.g. Serum)" class="border rounded px-2 py-1">
+                                <button id="btn-add-taxonomy" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded px-3 py-1 font-bold">+ Add</button>
+                            </div>
+                            <div id="taxonomy-list" class="max-h-[120px] overflow-y-auto space-y-0.5"></div>
+                        </div>
+                    </details>
+                    
+                    <div id="ws-summary-row" class="hidden grid grid-cols-3 gap-4 mb-4">
+                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Total Clusters Evaluated</span>
+                            <span id="ws-total-clusters" class="text-lg font-black text-amber-700">0</span>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Whitespace Opportunities</span>
+                            <span id="ws-whitespace-count" class="text-lg font-black text-emerald-700">0</span>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
+                            <span class="text-gray-500 text-[10px] block">Whitespace Market Revenue</span>
+                            <span id="ws-whitespace-revenue" class="text-lg font-black text-emerald-700">₹0 Cr</span>
+                        </div>
+                    </div>
+                    
+                    <div id="ws-filters-row" class="hidden grid grid-cols-2 md:grid-cols-6 gap-2 mb-4 text-xs">
+                        <select id="ws-filter-format" class="border rounded px-2 py-1.5"><option value="">All Formats</option></select>
+                        <select id="ws-filter-ingredient" class="border rounded px-2 py-1.5"><option value="">All Ingredients</option></select>
+                        <select id="ws-filter-fragrance" class="border rounded px-2 py-1.5"><option value="">All Fragrances</option></select>
+                        <select id="ws-filter-price" class="border rounded px-2 py-1.5"><option value="">All Price Buckets</option></select>
+                        <select id="ws-filter-grammage" class="border rounded px-2 py-1.5"><option value="">All Grammages</option></select>
+                        <select id="ws-filter-packtype" class="border rounded px-2 py-1.5"><option value="">All Pack Types</option></select>
+                    </div>
+                    
+                    <div id="ws-findings-table" class="csv-container overflow-auto border border-gray-200 rounded-xl max-h-[500px] shadow-inner bg-gray-50 relative">
+                        <div class="text-gray-400 italic text-center py-8">Configure parameters above and click "Run Whitespace Analysis" to compute gap matrix.</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Reviewing Unparsed Grammages -->
+    <div id="unparsed-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-4">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900 flex items-center">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i>
+                        Unparsed Grammage Review & Manual Corrections
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-0.5">The parser could not extract a unit or size for these SKUs. Manually specify standard grammage and pack count below.</p>
+                </div>
+                <button id="btn-close-unparsed-modal" class="text-gray-400 hover:text-gray-600 text-lg font-bold">&times;</button>
+            </div>
+            <div id="unparsed-modal-list" class="overflow-y-auto space-y-3 flex-1 pr-1">
+                <!-- Populated via JS -->
+            </div>
+            <div class="border-t border-gray-200 pt-3 mt-4 flex justify-between items-center">
+                <button id="btn-autofix-unparsed" type="button" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors flex items-center shadow-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> 1-Click Auto-Estimate & Fix All Unparsed SKUs
+                </button>
+                <button id="btn-done-unparsed-modal" class="bg-gray-800 hover:bg-gray-900 text-white font-bold text-xs px-4 py-2 rounded-lg">Done Reviewing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Application Integration -->
+    <script src="app.js"></script>
+</body>
+</html>

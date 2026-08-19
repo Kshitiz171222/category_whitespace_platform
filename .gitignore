@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases
+whitespace.db
+celery_broker.db
+*.db
+*.db-journal
+*.sqlite3
+
+# Environments
+venv/
+.venv/
+env/
+ENV/
+*.env
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# OS and System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# Temp/Scratch
+scratch/
